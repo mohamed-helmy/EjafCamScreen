@@ -1,4 +1,4 @@
-# EjafCamScreen
+# EjafCamScreen.
 
 Turns a Windows POS computer's screen into a virtual IP camera that CCTV/NVR systems can discover over ONVIF and pull over RTSP.
 
