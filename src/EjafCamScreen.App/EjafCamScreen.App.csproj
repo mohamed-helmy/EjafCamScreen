@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(WindowsTfm)</TargetFramework>
+    <AssemblyName>EjafCamScreen</AssemblyName>
+    <RootNamespace>EjafCamScreen.App</RootNamespace>
+    <ApplicationIcon>Assets/EjafCamScreen.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../EjafCamScreen.Core/EjafCamScreen.Core.csproj" />
+    <ProjectReference Include="../EjafCamScreen.Streaming/EjafCamScreen.Streaming.csproj" />
+    <ProjectReference Include="../EjafCamScreen.Onvif/EjafCamScreen.Onvif.csproj" />
+    <ProjectReference Include="../EjafCamScreen.Security/EjafCamScreen.Security.csproj" />
+    <ProjectReference Include="../EjafCamScreen.Platform.Windows/EjafCamScreen.Platform.Windows.csproj" />
+  </ItemGroup>
+</Project>

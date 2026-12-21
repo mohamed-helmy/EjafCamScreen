@@ -1,0 +1,17 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="EjafCamScreen.App.App"
+             RequestedThemeVariant="Default">
+  <Application.Resources>
+    <!-- Brand colors extracted from images/logo.png (docs/ASSESSMENT.md §4.2). Full token set comes in Phase 7. -->
+    <Color x:Key="BrandPrimary">#194C95</Color>
+    <Color x:Key="BrandSecondary">#05A1DE</Color>
+    <Color x:Key="BrandInk">#19212E</Color>
+    <SolidColorBrush x:Key="BrandPrimaryBrush" Color="{StaticResource BrandPrimary}" />
+    <SolidColorBrush x:Key="BrandSecondaryBrush" Color="{StaticResource BrandSecondary}" />
+    <SolidColorBrush x:Key="LiveBrush" Color="#C62828" />
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+  </Application.Styles>
+</Application>

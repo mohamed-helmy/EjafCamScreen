@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EjafCamScreen.App/EjafCamScreen.App.csproj" />
+    <Project Path="src/EjafCamScreen.Core/EjafCamScreen.Core.csproj" />
+    <Project Path="src/EjafCamScreen.Onvif/EjafCamScreen.Onvif.csproj" />
+    <Project Path="src/EjafCamScreen.Platform.Windows/EjafCamScreen.Platform.Windows.csproj" />
+    <Project Path="src/EjafCamScreen.Security/EjafCamScreen.Security.csproj" />
+    <Project Path="src/EjafCamScreen.Streaming/EjafCamScreen.Streaming.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EjafCamScreen.Tests/EjafCamScreen.Tests.csproj" />
+  </Folder>
+</Solution>

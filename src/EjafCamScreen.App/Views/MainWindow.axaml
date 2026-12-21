@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:EjafCamScreen.App.ViewModels"
+        x:Class="EjafCamScreen.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="EjafCamScreen"
+        Icon="avares://EjafCamScreen/Assets/EjafCamScreen.ico"
+        Width="720" Height="560" MinWidth="560" MinHeight="460"
+        WindowStartupLocation="CenterScreen">
+  <!-- Phase 2 shell: real engine state and metrics only. Navigation, theming tokens and i18n come in Phase 7. -->
+  <DockPanel Margin="24">
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,16">
+      <Image Source="avares://EjafCamScreen/Assets/logo.png" Height="56" />
+      <Border Grid.Column="2" IsVisible="{Binding IsLive}" Background="{StaticResource LiveBrush}"
+              CornerRadius="4" Padding="10,4" VerticalAlignment="Center">
+        <TextBlock Text="● LIVE" Foreground="White" FontWeight="Bold" />
+      </Border>
+    </Grid>
+
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,16,0,0">
+      <Button Content="Start" Command="{Binding StartCommand}" Classes="accent" />
+      <Button Content="Stop" Command="{Binding StopCommand}" />
+      <Button Content="Restart" Command="{Binding RestartCommand}" />
+    </StackPanel>
+
+    <ScrollViewer>
+      <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+            RowSpacing="6">
+        <Grid.Styles>
+          <Style Selector="TextBlock.label">
+            <Setter Property="Opacity" Value="0.7" />
+          </Style>
+        </Grid.Styles>
+        <TextBlock Grid.Row="0" Classes="label" Text="Pipeline state" />
+        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding State}" FontWeight="SemiBold" />
+        <TextBlock Grid.Row="1" Classes="label" Text="Last transition" />
+        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding LastTransition}" TextWrapping="Wrap" />
+        <TextBlock Grid.Row="2" Classes="label" Text="Source" />
+        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Source}" />
+        <TextBlock Grid.Row="3" Classes="label" Text="Source resolution" />
+        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Resolution}" />
+        <TextBlock Grid.Row="4" Classes="label" Text="Encoder" />
+        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding Encoder}" />
+        <TextBlock Grid.Row="5" Classes="label" Text="Capture FPS" />
+        <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding CaptureFps}" />
+        <TextBlock Grid.Row="6" Classes="label" Text="Encode FPS" />
+        <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding EncodeFps}" />
+        <TextBlock Grid.Row="7" Classes="label" Text="Bitrate" />
+        <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding Bitrate}" />
+        <TextBlock Grid.Row="8" Classes="label" Text="Dropped frames" />
+        <TextBlock Grid.Row="8" Grid.Column="1" Text="{Binding Dropped}" />
+        <TextBlock Grid.Row="9" Classes="label" Text="Capture → encode latency" />
+        <TextBlock Grid.Row="9" Grid.Column="1" Text="{Binding Latency}" />
+        <TextBlock Grid.Row="10" Classes="label" Text="CPU (this app)" />
+        <TextBlock Grid.Row="10" Grid.Column="1" Text="{Binding Cpu}" />
+        <TextBlock Grid.Row="11" Classes="label" Text="Memory (working set)" />
+        <TextBlock Grid.Row="11" Grid.Column="1" Text="{Binding Memory}" />
+        <TextBlock Grid.Row="12" Classes="label" Text="RTSP clients" />
+        <TextBlock Grid.Row="12" Grid.Column="1" Text="{Binding Clients}" />
+        <TextBlock Grid.Row="13" Classes="label" Text="Recoveries" />
+        <TextBlock Grid.Row="13" Grid.Column="1" Text="{Binding Recoveries}" />
+        <TextBlock Grid.Row="14" Classes="label" Text="Last error" />
+        <TextBlock Grid.Row="14" Grid.Column="1" Text="{Binding LastError}" TextWrapping="Wrap" />
+      </Grid>
+    </ScrollViewer>
+  </DockPanel>
+</Window>
